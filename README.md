@@ -27,6 +27,12 @@ a desarrollo, `TEST_DATABASE_URL` a pruebas y `PORT` define el puerto HTTP local
 
 ```bash
 npm start
+```
+
+Con la API en ejecución, abrí otra Terminal para probar estas rutas. Si
+cambiaste `PORT`, usá ese valor en las URLs.
+
+```bash
 curl -i http://localhost:3000/authors
 curl -i http://localhost:3000/posts/author/1
 ```
@@ -63,10 +69,16 @@ node --test test/validation.test.js
 
 ## OpenAPI
 
-La especificación está en [docs/openapi.json](docs/openapi.json). Para
-explorarla, importá el JSON en [Swagger Editor](https://editor.swagger.io/)
-o en Postman. Para ejecutar solicitudes desde Postman usá la URL local
-`http://localhost:3000` con el servidor iniciado.
+La especificación [docs/openapi.json](docs/openapi.json) contiene las 11
+operaciones, con parámetros, cuerpos JSON, códigos HTTP y ejemplos.
+
+1. Abrí [Swagger Editor](https://editor.swagger.io/) e importá `docs/openapi.json`
+   para explorar las rutas y sus esquemas.
+2. Para ejecutar las solicitudes, importá el mismo archivo en Postman.
+   Iniciá la API con `npm start` y usá `http://localhost:3000` como URL base.
+3. Probá `GET /authors` y usá uno de los IDs devueltos en
+   `GET /posts/author/:authorId`. Cada publicación incluye su objeto `author`.
+   Los valores de ejemplo del contrato son ilustrativos.
 
 ## Despliegue en Railway
 
@@ -149,3 +161,24 @@ datos de prueba y por qué se cierra el pool al finalizar. Ejecuté `npm test`
 en mi Terminal con la base de pruebas y obtuve 14 pruebas aprobadas y 0 fallidas.
 
 [Consulta sobre las pruebas y resumen de resultados](docs/evidencias/ia/04-pruebas.jpg)
+
+### Documentación OpenAPI
+
+- **Prompt utilizado (extracto).** «Generá un OpenAPI funcional para los
+  11 endpoints a partir de lo que implementa la API. Incluí parámetros,
+  cuerpos de solicitud, esquemas, ejemplos y respuestas reales».
+- **Qué aportó la IA.** Revisó los ejemplos y contrastó el documento con
+  Express, las validaciones de entrada y el middleware de errores.
+- **Qué quedó en el proyecto.** Amplié el contrato con ejemplos de solicitudes
+  y respuestas y documenté cómo abrirlo y probarlo en local.
+- **Cómo se verificó.** Se compararon los métodos y rutas de Express con el
+  archivo OpenAPI y se verificaron referencias y cuerpos de ejemplo.
+
+[Captura del prompt de OpenAPI y la revisión de las 11 rutas](docs/evidencias/ia/04-openapi-readme.jpg)
+
+Para agregar otra consulta, copiá esta ficha y completala con el prompt real
+y el resultado que verificaste.
+
+| Prompt utilizado | Qué aportó la IA | Qué cambié | Cómo lo verifiqué |
+| --- | --- | --- | --- |
+| Texto de la consulta o enlace a su captura | Propuesta concreta | Cambio incorporado al proyecto | Comando ejecutado y resultado observado |
