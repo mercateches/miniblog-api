@@ -124,6 +124,10 @@ esperados de PostgreSQL.
 | [`GET /authors`](https://miniblog-api-production-84cea017.up.railway.app/authors) | JSON con los 3 autores del seed. Ana García tiene ID 1. |
 | [`GET /posts/author/1`](https://miniblog-api-production-84cea017.up.railway.app/posts/author/1) | JSON con 2 publicaciones, ambas con el objeto `author` de Ana García. |
 
+- [Despliegue activo, inicialización de PostgreSQL y arranque en el puerto 8080](docs/evidencias/deploy/06-railway-logs.png)
+- [Respuesta pública de `GET /authors`](docs/evidencias/deploy/07-authors.png)
+- [Respuesta pública de `GET /posts/author/1`](docs/evidencias/deploy/08-autor.png)
+
 Para ver también el estado HTTP, ejecutá:
 
 ```bash
@@ -221,4 +225,4 @@ el dominio al puerto `8080` indicado en el log. La verificación desde el
 navegador devolvió los autores del seed y las publicaciones con su autor
 anidado.
 
-[Consulta de IA sobre la configuración y verificación del despliegue](docs/evidencias/deploy/05-deploy.jpg)
+[Consulta de IA sobre la configuración y verificación del despliegue](docs/evidencias/ia/05-deploy.jpg)
