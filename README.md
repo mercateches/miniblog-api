@@ -92,3 +92,26 @@ de error, preparar casos de prueba y documentar los contratos en OpenAPI.
 También ejecuté `npm test` en mi Terminal y pasaron las 11 pruebas.
 Las capturas de la consulta y de las verificaciones se guardan en
 `docs/evidencias/`.
+
+### Revisión del esquema y prueba SQL
+
+Le pedí a la IA que revisara `db/setup.sql` y `db/seed.sql` contra la guía
+del PI2 y explicara la relación 1:N de autores a publicaciones, las
+restricciones `UNIQUE` y `NOT NULL`, el índice de `author_id` y
+`ON DELETE CASCADE`.
+
+Usé IA para diseñar una prueba SQL reproducible. La ejecuté en una base
+dedicada y comprobé el CRUD, la clave foránea y el borrado en cascada.
+
+| Verificación | Resultado |
+| --- | --- |
+| Setup y seed repetidos | La segunda carga insertó 0 filas. Quedaron 3 autores y 5 publicaciones. |
+| `INSERT` y `SELECT` | Creé un autor y dos publicaciones. El `JOIN` devolvió las dos publicaciones del mismo autor. |
+| `UPDATE` | Cambié `published` de `false` a `true` en una publicación. |
+| Clave foránea | PostgreSQL rechazó una publicación cuyo autor no existía con el código `23503`. |
+| `DELETE` y cascada | Borré una publicación directamente y luego borré su autor. La otra publicación se eliminó en cascada y el conteo pasó de 1 a 0. |
+
+Terminé la transacción con `ROLLBACK` para revertir los cambios de prueba.
+La salida de mi Terminal confirmó los resultados descritos arriba.
+[Consulta y revisión del esquema](docs/evidencias/ia/02-sql.jpg) ·
+[Comandos propuestos para la prueba](docs/evidencias/ia/02-sql2.jpg)
