@@ -115,3 +115,11 @@ Terminé la transacción con `ROLLBACK` para revertir los cambios de prueba.
 La salida de mi Terminal confirmó los resultados descritos arriba.
 [Consulta y revisión del esquema](docs/evidencias/ia/02-sql.jpg) ·
 [Comandos propuestos para la prueba](docs/evidencias/ia/02-sql2.jpg)
+
+### Revisión de los endpoints
+
+Usé IA para revisar las 11 operaciones de autores y publicaciones, sus
+validaciones y los códigos HTTP. Las pruebas de integración que ya ejecuté
+cubren las 11 operaciones, incluido el listado de publicaciones con el autor
+anidado. La revisión añadió casos para el email duplicado al actualizar un
+autor y para el uso de `published` al crear o actualizar una publicación.

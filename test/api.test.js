@@ -118,3 +118,30 @@ test('devuelve errores JSON para IDs inválidos, JSON malformado y rutas descono
   await api.post('/posts').type('json').send('{"title":').expect(400, { error: 'JSON inválido' });
   await api.get('/desconocida').expect(404, { error: 'Ruta no encontrada' });
 });
+
+test('PUT /authors/:id rechaza el email asignado a otro autor', async () => {
+  const first = await createAuthor();
+  const second = await createAuthor();
+  await api.put(`/authors/${second.id}`)
+    .send({ name: second.name, email: first.email })
+    .expect(409, { error: 'El email ya está registrado' });
+});
+
+test('POST y PUT de posts rechazan published no booleano', async () => {
+  const author = await createAuthor();
+  const { body: post } = await createPost(author.id).expect(201);
+  const invalid = { title: post.title, content: post.content, author_id: author.id, published: 'false' };
+  await api.post('/posts').send(invalid).expect(400, { error: 'published debe ser booleano' });
+  await api.put(`/posts/${post.id}`).send(invalid).expect(400, { error: 'published debe ser booleano' });
+});
+
+test('PUT conserva published cuando se omite y permite volver a borrador', async () => {
+  const author = await createAuthor();
+  const input = { title: 'Node', content: 'Express', author_id: author.id };
+  const { body: post } = await api.post('/posts').send({ ...input, published: true }).expect(201);
+  const path = `/posts/${post.id}`;
+  const { body: updated } = await api.put(path).send({ ...input, title: 'Editado' }).expect(200);
+  assert.equal(updated.published, true);
+  const { body: draft } = await api.put(path).send({ ...input, published: false }).expect(200);
+  assert.equal(draft.published, false);
+});
