@@ -41,9 +41,21 @@ Las rutas `/authors` y `/posts` aceptan `GET` y `POST`. Sus rutas con
 npm test
 ```
 
-La suite combina pruebas unitarias con solicitudes HTTP de Supertest y
-consultas reales a PostgreSQL. Cada caso de integración abre una transacción
-y la revierte al terminar. Para ejecutar solo las pruebas unitarias:
+La suite usa `node:test` y consta de 4 pruebas unitarias y 10 pruebas de
+integración. Supertest comprueba las 11 operaciones HTTP con consultas reales
+a PostgreSQL, incluidos el detalle del autor en sus publicaciones, los
+correos duplicados, las entradas inválidas y los recursos inexistentes.
+
+La integración requiere `TEST_DATABASE_URL` y comprueba con
+`current_database()` que está conectada a `miniblog_pi2_test` antes de
+ejecutar los casos. Cada caso usa un cliente del pool para abrir una
+transacción y atender las solicitudes de la API. Al terminar, ejecuta
+`ROLLBACK` y devuelve el cliente al pool. Así, las filas creadas o
+modificadas en un caso no afectan a los demás.
+
+El hook final ejecuta `pool.end()` para cerrar las conexiones a PostgreSQL
+y permitir que el proceso de Node.js termine. Para ejecutar solo las pruebas
+unitarias:
 
 ```bash
 node --test test/validation.test.js
@@ -129,3 +141,11 @@ Ejecuté la suite ampliada en mi Terminal con PostgreSQL. Pasaron las
 
 [Revisión del CRUD, captura 1](docs/evidencias/ia/03-CRUD.jpg) ·
 [Revisión del CRUD, captura 2](docs/evidencias/ia/03-CRUD2.jpg)
+
+### Pruebas automatizadas
+
+Usé IA para revisar la cobertura de la suite y explicar cómo se aíslan los
+datos de prueba y por qué se cierra el pool al finalizar. Ejecuté `npm test`
+en mi Terminal con la base de pruebas y obtuve 14 pruebas aprobadas y 0 fallidas.
+
+[Consulta sobre las pruebas y resumen de resultados](docs/evidencias/ia/04-pruebas.jpg)
