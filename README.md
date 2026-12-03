@@ -1,0 +1,93 @@
+# MiniBlog API
+
+MiniBlog es el proyecto integrador del Módulo 2 de Soy Henry. Es una API
+REST hecha con Node.js, Express y PostgreSQL. Permite gestionar autores y
+sus publicaciones. Un autor puede tener varias publicaciones y, al eliminarlo,
+PostgreSQL también elimina sus publicaciones.
+
+## Ejecutarlo en local
+
+Necesitás Node.js 22 o superior, npm y un servidor PostgreSQL en ejecución.
+Los comandos de creación usan el usuario local de PostgreSQL con permiso para
+crear bases. Ejecutalos una vez desde la raíz del proyecto.
+
+```bash
+npm ci
+createdb miniblog_pi2_dev
+createdb miniblog_pi2_test
+psql -X -v ON_ERROR_STOP=1 -d miniblog_pi2_dev -f db/setup.sql -f db/seed.sql
+psql -X -v ON_ERROR_STOP=1 -d miniblog_pi2_test -f db/setup.sql -f db/seed.sql
+cp .env.example .env
+```
+
+El ejemplo usa el socket de Homebrew en `/tmp` y el usuario local.
+Si tu instalación usa TCP o un rol distinto, ajustá las URLs en `.env` con
+tu usuario, contraseña si corresponde, host y puerto. `DATABASE_URL` apunta
+a desarrollo, `TEST_DATABASE_URL` a pruebas y `PORT` define el puerto HTTP local.
+
+```bash
+npm start
+curl -i http://localhost:3000/authors
+curl -i http://localhost:3000/posts/author/1
+```
+
+Las rutas `/authors` y `/posts` aceptan `GET` y `POST`. Sus rutas con
+`/:id` aceptan `GET`, `PUT` y `DELETE`. La ruta
+`GET /posts/author/:authorId` incluye el detalle del autor en cada publicación.
+
+## Pruebas
+
+```bash
+npm test
+```
+
+La suite combina pruebas unitarias con solicitudes HTTP de Supertest y
+consultas reales a PostgreSQL. Cada caso de integración abre una transacción
+y la revierte al terminar. Para ejecutar solo las pruebas unitarias:
+
+```bash
+node --test test/validation.test.js
+```
+
+## OpenAPI
+
+La especificación está en [docs/openapi.json](docs/openapi.json). Para
+explorarla, importá el JSON en [Swagger Editor](https://editor.swagger.io/)
+o en Postman. Para ejecutar solicitudes desde Postman usá la URL local
+`http://localhost:3000` con el servidor iniciado.
+
+## Despliegue en Railway
+
+1. Creá un proyecto en Railway, agregá PostgreSQL y vinculá el repositorio
+   de GitHub al servicio de la API en la rama `main`.
+2. En el servicio de la API, configurá `DATABASE_URL` con una referencia a
+   la variable del servicio PostgreSQL, por ejemplo
+   `${{Postgres.DATABASE_URL}}` si ese servicio se llama `Postgres`. Esa es
+   la conexión interna. Railway proporciona `PORT` al servicio.
+3. Configurá `node db/init.js` como **Pre-deploy Command** y `npm start`
+   como **Start Command**. El primer comando aplica setup y seed a la base
+   interna; el segundo levanta Express.
+4. En **Networking → Public Networking**, generá un dominio para la API.
+   Abrí `/authors` y `/posts` en ese dominio para comprobar la respuesta y
+   los datos iniciales. Registrá el dominio y la evidencia del despliegue
+   aquí después de verificarlo.
+
+[PostgreSQL en Railway](https://docs.railway.com/databases/postgresql) ·
+[Comando previo al despliegue](https://docs.railway.com/deployments/pre-deploy-command) ·
+[Red pública](https://docs.railway.com/networking/public-networking)
+
+**URL pública** — Pendiente de despliegue.
+
+## Registro de uso de IA
+
+La consulta de trabajo fue «Continuemos mi PI2 de SoyHenry, API MiniBlog,
+en esta carpeta», con instrucciones para revisar Git, verificar dependencias,
+preparar bases separadas y avanzar con validaciones, pruebas, documentación y
+despliegue. La IA propuso los comandos para verificar el setup y el seed
+desde una nueva conexión. Ejecuté ese bloque en mi Terminal y confirmé
+tres autores y cinco publicaciones en cada base.
+
+La misma consulta sirvió para implementar validaciones y respuestas JSON
+de error, preparar casos de prueba y documentar los contratos en OpenAPI.
+Las capturas de la consulta y de las verificaciones se guardan en
+`docs/evidencias/`.
