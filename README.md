@@ -15,7 +15,7 @@ PostgreSQL también elimina sus publicaciones.
 | [`src/middlewares/`](src/middlewares/) | Manejo centralizado de errores y respuestas JSON. |
 | [`db/`](db/) | `setup.sql` crea el esquema, `seed.sql` carga los datos iniciales e `init.js` ejecuta ambos scripts para el despliegue. |
 | [`test/`](test/) | Pruebas unitarias de validación y pruebas de integración con Supertest y PostgreSQL. |
-| [`docs/`](docs/) | Especificación OpenAPI y capturas de evidencia de [uso de IA](docs/evidencias/ia/) y [despliegue](docs/evidencias/deploy/). |
+| [`docs/`](docs/) | Swagger UI, especificación OpenAPI y capturas de evidencia de [uso de IA](docs/evidencias/ia/) y [despliegue](docs/evidencias/deploy/). |
 
 ## Ejecutarlo en local
 
@@ -84,13 +84,15 @@ node --test test/validation.test.js
 La especificación [docs/openapi.json](docs/openapi.json) contiene las 11
 operaciones, con parámetros, cuerpos JSON, códigos HTTP y ejemplos.
 
-1. Abrí [Swagger Editor](https://editor.swagger.io/) e importá `docs/openapi.json`
-   para explorar las rutas y sus esquemas.
-2. Para ejecutar las solicitudes, importá el mismo archivo en Postman.
-   Iniciá la API con `npm start` y usá `http://localhost:3000` como URL base.
-3. Probá `GET /authors` y usá uno de los IDs devueltos en
-   `GET /posts/author/:authorId`. Cada publicación incluye su objeto `author`.
-   Los valores de ejemplo del contrato son ilustrativos.
+- **Railway:** [Swagger UI de MiniBlog](https://miniblog-api-production-84cea017.up.railway.app/docs).
+- **Local:** ejecutá `npm start` y abrí [http://localhost:3000/docs](http://localhost:3000/docs).
+  Si cambiaste `PORT`, usá ese puerto.
+
+En Swagger UI, desplegá `GET /authors` y elegí **Try it out → Execute**.
+Copiá un ID del resultado y probá `GET /posts/author/{authorId}`. Swagger
+carga el contrato desde `/openapi.json` y hace las peticiones al mismo servidor
+que entrega la página. Las operaciones `POST`, `PUT` y `DELETE` modifican los
+datos de la base conectada.
 
 ## Despliegue en Railway
 

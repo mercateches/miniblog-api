@@ -1,3 +1,4 @@
+const path = require('node:path');
 const express = require('express');
 const createCrudRouter = require('./routes/crud');
 const authorsService = require('./services/authors');
@@ -8,6 +9,12 @@ const { readId, readAuthor, readPost } = require('./validation');
 function createApp(pool) {
   const app = express();
   const posts = postsService(pool);
+  const docsDir = path.join(__dirname, '..', 'docs');
+
+  app.get('/', (_req, res) => res.redirect('/docs'));
+  app.get('/docs', (_req, res) => res.sendFile('swagger.html', { root: docsDir }));
+  app.get('/openapi.json', (_req, res) => res.sendFile('openapi.json', { root: docsDir }));
+
   app.use(express.json());
   app.get('/posts/author/:authorId', async (req, res) => {
     const results = await posts.forAuthor(readId(req.params.authorId));
