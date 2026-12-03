@@ -5,6 +5,18 @@ REST hecha con Node.js, Express y PostgreSQL. Permite gestionar autores y
 sus publicaciones. Un autor puede tener varias publicaciones y, al eliminarlo,
 PostgreSQL también elimina sus publicaciones.
 
+## Estructura de carpetas
+
+| Ruta | Qué contiene |
+| --- | --- |
+| [`src/`](src/) | `app.js` configura Express, `server.js` inicia la API, `db.js` crea el pool de PostgreSQL y `validation.js` valida las entradas. |
+| [`src/routes/`](src/routes/) | Router compartido para las operaciones CRUD de autores y publicaciones. |
+| [`src/services/`](src/services/) | Consultas SQL parametrizadas de autores y publicaciones. |
+| [`src/middlewares/`](src/middlewares/) | Manejo centralizado de errores y respuestas JSON. |
+| [`db/`](db/) | `setup.sql` crea el esquema, `seed.sql` carga los datos iniciales e `init.js` ejecuta ambos scripts para el despliegue. |
+| [`test/`](test/) | Pruebas unitarias de validación y pruebas de integración con Supertest y PostgreSQL. |
+| [`docs/`](docs/) | Especificación OpenAPI y capturas de evidencia de [uso de IA](docs/evidencias/ia/) y [despliegue](docs/evidencias/deploy/). |
+
 ## Ejecutarlo en local
 
 Necesitás Node.js 22 o superior, npm y un servidor PostgreSQL en ejecución.
