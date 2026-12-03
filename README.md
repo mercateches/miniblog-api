@@ -92,15 +92,32 @@ operaciones, con parámetros, cuerpos JSON, códigos HTTP y ejemplos.
    como **Start Command**. El primer comando aplica setup y seed a la base
    interna; el segundo levanta Express.
 4. En **Networking → Public Networking**, generá un dominio para la API.
-   Abrí `/authors` y `/posts` en ese dominio para comprobar la respuesta y
-   los datos iniciales. Registrá el dominio y la evidencia del despliegue
-   aquí después de verificarlo.
+   El puerto de destino debe coincidir con el que indica el log de Express
+   (`8080` en este despliegue). Probá `/authors` y usá el ID de un autor
+   devuelto para consultar `/posts/author/:authorId`.
 
 [PostgreSQL en Railway](https://docs.railway.com/databases/postgresql) ·
 [Comando previo al despliegue](https://docs.railway.com/deployments/pre-deploy-command) ·
 [Red pública](https://docs.railway.com/networking/public-networking)
 
-**URL pública** — Pendiente de despliegue.
+**URL pública** — [MiniBlog API en Railway](https://miniblog-api-production-84cea017.up.railway.app/authors).
+
+Verifiqué el despliegue el 3 de diciembre de 2026. El pre-deploy informó
+`Esquema y datos iniciales de MiniBlog listos` y Express arrancó en el puerto
+`8080`. Desde el navegador, las dos rutas públicas devolvieron los datos
+esperados de PostgreSQL.
+
+| Solicitud | Resultado observado |
+| --- | --- |
+| [`GET /authors`](https://miniblog-api-production-84cea017.up.railway.app/authors) | JSON con los 3 autores del seed. Ana García tiene ID 1. |
+| [`GET /posts/author/1`](https://miniblog-api-production-84cea017.up.railway.app/posts/author/1) | JSON con 2 publicaciones, ambas con el objeto `author` de Ana García. |
+
+Para ver también el estado HTTP, ejecutá:
+
+```bash
+curl -i https://miniblog-api-production-84cea017.up.railway.app/authors
+curl -i https://miniblog-api-production-84cea017.up.railway.app/posts/author/1
+```
 
 ## Registro de uso de IA
 
@@ -182,3 +199,14 @@ y el resultado que verificaste.
 | Prompt utilizado | Qué aportó la IA | Qué cambié | Cómo lo verifiqué |
 | --- | --- | --- | --- |
 | Texto de la consulta o enlace a su captura | Propuesta concreta | Cambio incorporado al proyecto | Comando ejecutado y resultado observado |
+
+### Despliegue en Railway
+
+Le pedí a la IA que me guiara para publicar MiniBlog con PostgreSQL en
+Railway y verificar dos rutas públicas. Configuré la referencia interna
+`DATABASE_URL`, apliqué el setup y el seed con `node db/init.js` y apunté
+el dominio al puerto `8080` indicado en el log. La verificación desde el
+navegador devolvió los autores del seed y las publicaciones con su autor
+anidado.
+
+[Consulta de IA sobre la configuración y verificación del despliegue](docs/evidencias/deploy/05-deploy.jpg)
