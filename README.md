@@ -123,3 +123,9 @@ validaciones y los códigos HTTP. Las pruebas de integración que ya ejecuté
 cubren las 11 operaciones, incluido el listado de publicaciones con el autor
 anidado. La revisión añadió casos para el email duplicado al actualizar un
 autor y para el uso de `published` al crear o actualizar una publicación.
+
+Ejecuté la suite ampliada en mi Terminal con PostgreSQL. Pasaron las
+14 pruebas, incluidos los tres casos nuevos.
+
+[Revisión del CRUD, captura 1](docs/evidencias/ia/03-CRUD.jpg) ·
+[Revisión del CRUD, captura 2](docs/evidencias/ia/03-CRUD2.jpg)
