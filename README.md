@@ -85,9 +85,10 @@ en esta carpeta», con instrucciones para revisar Git, verificar dependencias,
 preparar bases separadas y avanzar con validaciones, pruebas, documentación y
 despliegue. La IA propuso los comandos para verificar el setup y el seed
 desde una nueva conexión. Ejecuté ese bloque en mi Terminal y confirmé
-tres autores y cinco publicaciones en cada base.
+tres autores y cinco publicaciones en cada base. La [captura de planificación](docs/evidencias/ia/01-planificacion.jpg) muestra la consulta original y la primera revisión del repositorio.
 
 La misma consulta sirvió para implementar validaciones y respuestas JSON
 de error, preparar casos de prueba y documentar los contratos en OpenAPI.
+También ejecuté `npm test` en mi Terminal y pasaron las 11 pruebas.
 Las capturas de la consulta y de las verificaciones se guardan en
 `docs/evidencias/`.
